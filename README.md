@@ -43,6 +43,26 @@ See `SENTIMENT_IMPROVEMENTS.md` for detailed guide and `sentiment_improvements.p
 
 **Recommended notebook:** Use `KFC_Complete_NER_Sentiment.ipynb` - fully working and ready to use!
 
+**Prefer a scriptable workflow?** Use `kfc_ner_pipeline.py` to train the competitor NER
+classifier and run predictions without opening a notebook. The module exposes helper
+functions for loading the CSV data, splitting train/validation sets, building a Hugging
+Face `Trainer`, and attaching predictions back onto CSV files. You can also invoke it
+directly from the command line:
+
+- Train: `python kfc_ner_pipeline.py train --train-csv "KFC_social_data.xlsx - Sheet1.csv" --output-dir ./kfc_ner_model`
+- Predict: `python kfc_ner_pipeline.py predict --input-csv KFC_test_sample_for_prediction.csv --output-csv predictions.csv --model-dir ./kfc_ner_model`
+
+## Committing your changes
+
+If you update the pipeline or notebooks and want to commit the work to this repository:
+
+1. Check what changed: `git status -sb`
+2. Stage the relevant files: `git add <path>`
+3. Commit with a clear message: `git commit -m "Describe your change"`
+4. (Optional) Review the log to confirm: `git log --oneline -n 5`
+
+These steps assume you are on the correct branch (shown by `git status`). Use `git switch <branch>` if you need to change branches before committing.
+
 ## Overview
 
 The pipeline consists of three main components:
